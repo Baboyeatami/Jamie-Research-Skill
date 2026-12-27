@@ -7,7 +7,7 @@ It coordinates two companion skills:
 - [`academic-research-suite`](https://github.com/Imbad0202/academic-research-skills) for related work, contribution review, drafting, integrity checks, citations, and formatting. The installed skill may be named `academic-research-suite` even if its upstream repository has a different name.
 - `humanize-like-jamie` for writing the manuscript in Jamie Eduardo C. Rosal's clean research voice after the evidence-grounded draft exists.
 
-The companion skills are not bundled here. Install them separately and make them discoverable by your skill-capable agent.
+The companion skills are not bundled here. Install them separately and make them discoverable by your skill-capable agent. A host may expose ARS through the single `academic-research-suite` router or as its individual workflows such as `deep-research` and `academic-paper`; the skill accepts either.
 
 ## Workflow
 
@@ -49,7 +49,14 @@ ln -s /absolute/path/to/Jamie-Research-Skill \
   ~/.config/opencode/skills/jamie-research-skill
 ```
 
-Other skill-capable agents can load `SKILL.md` from a directory their skill discovery system supports.
+Other skill-capable agents can load `SKILL.md` from a directory their skill discovery system supports. For Codex, symlink the checkout into its global skills directory:
+
+```sh
+ln -s /absolute/path/to/Jamie-Research-Skill \
+  ~/.agents/skills/jamie-research-skill
+```
+
+Codex also supports `$skill-installer` for GitHub-hosted skills, or you can copy the directory to `~/.agents/skills/jamie-research-skill` if symbolic links are unavailable. Invoke it explicitly in Codex with `$jamie-research-skill`.
 
 ## Use
 

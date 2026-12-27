@@ -1,5 +1,5 @@
 ---
-name: Jamie Research Skill
+name: jamie-research-skill
 description: Run Jamie's computer-vision and machine-learning research workflow from dataset audit and contribution review through three or more research proposals, approved Conda and Jupyter setup, experiments, an IEEE paper in Jamie's voice, and a blocking claim-evidence audit. Use when the user supplies a dataset and research context and wants this workflow or an IEEE paper grounded in experiments.
 metadata:
   version: "0.1.0"
@@ -11,10 +11,10 @@ Own the workflow and its gates. Use `academic-research-suite` for literature, co
 
 ## Required capabilities
 
-Load these skills by name when their stage begins, and read the workflow and support files they require:
+Load the research skills when their stage begins, and read the workflow and support files they require:
 
-- `academic-research-suite`: Stage 2 contribution and related-work review, Stage 6 IEEE drafting, and citation checks during Stage 7.
-- `humanize-like-jamie`: Stage 6 prose. Read `STYLE.md` and all three samples before writing or rewriting. Use clean Jamie unless the user asks for quirks.
+- **Academic Research Suite (ARS):** Stage 2 contribution and related-work review, Stage 6 IEEE drafting, and citation checks during Stage 7. If your host exposes the router `academic-research-suite`, load it and follow its chosen workflow. If it exposes ARS workflows individually, load `deep-research` at Stage 2 and `academic-paper` at Stage 6. Follow the suite's own workflow entry, whether `WORKFLOW.md` or `SKILL.md`, instead of relying on this summary.
+- **`humanize-like-jamie`:** Stage 6 prose. Read `STYLE.md` and all three samples before writing or rewriting. Use clean Jamie unless the user asks for quirks.
 
 If a required skill or one of its required files is unavailable, stop that stage and name what is missing. Do not approximate the missing skill.
 
@@ -57,7 +57,7 @@ Give one verdict: `READY`, `READY WITH CAVEATS`, or `NOT READY`. Explain each ca
 
 ## Stage 2 — Related work and contribution review
 
-Load `academic-research-suite` and follow its `deep-research` workflow, using `quick` for a bounded scan or `full` when the gap is unclear or the user asks for a comprehensive review. Search the closest prior work, recent related methods, benchmark protocols, and relevant reviews. Use primary sources, official metadata, and verified DOIs or URLs.
+Load the ARS `deep-research` workflow through the route described in Required capabilities, using `quick` for a bounded scan or `full` when the gap is unclear or the user asks for a comprehensive review. Search the closest prior work, recent related methods, benchmark protocols, and relevant reviews. Use primary sources, official metadata, and verified DOIs or URLs.
 
 Save the search scope, sources with verification status, and synthesis under `literature/`. For each key paper record the task, data, method, evaluation protocol, findings, limitations, and relation to this project. Check whether the proposed contribution is already established. State novelty only for the literature actually reviewed; never claim first or state-of-the-art from an incomplete search.
 
@@ -100,7 +100,7 @@ Before drafting, write `experiments/results-summary.md` and verify that every pl
 
 ## Stage 6 — IEEE draft
 
-Load `academic-research-suite` and follow `academic-paper` in `full` mode for a primary research paper, with IEEE citation style and the confirmed target venue. Supply the approved proposal, audit, verified literature, and experiment evidence as inputs. Use its integrity and formatting rules, and do not bypass its mandatory author checkpoints. Prefill decisions already settled by the user, but ask for any missing ARS decisions rather than confirming them yourself. LaTeX, DOCX, and PDF conversion follows the ARS workflow when possible.
+Load ARS and run its `academic-paper` workflow in `full` mode for a primary research paper, with IEEE citation style and the confirmed target venue. Supply the approved proposal, audit, verified literature, and experiment evidence as inputs. Use its integrity and formatting rules, and do not bypass its mandatory author checkpoints. Prefill decisions already settled by the user, but ask for any missing ARS decisions rather than confirming them yourself. LaTeX, DOCX, and PDF conversion follows the ARS workflow when possible.
 
 Use the standard IEEE conference format by default, or the exact IEEE venue template and current author instructions when the user supplies a target. Produce an editable Word DOCX and a PDF; call the Word file `manuscript.docx`, not a legacy `.doc`. Do not claim strict template compliance without checking the supplied or official template.
 
