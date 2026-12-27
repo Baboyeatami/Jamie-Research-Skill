@@ -2,12 +2,12 @@
 name: jamie-research-skill
 description: Run Jamie's computer-vision and machine-learning research workflow from dataset audit and contribution review through three or more research proposals, approved Conda and Jupyter setup, experiments, an IEEE paper in Jamie's voice, and a blocking claim-evidence audit. Use when the user supplies a dataset and research context and wants this workflow or an IEEE paper grounded in experiments.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Jamie Research Skill
 
-Own the workflow and its gates. Use `academic-research-suite` for literature, contribution positioning, drafting, citation checks, and formatting. Use `humanize-like-jamie` for the prose pass. Do not simulate either skill or claim to have followed it without loading it.
+Own the workflow and its gates. Use `academic-research-suite` for literature, contribution positioning, drafting, citation checks, and formatting. Use `humanize-like-jamie` for the prose pass. Use `jamie-research-reviewer` for pre-export scientific review. Do not simulate any of these skills or claim to have followed one without loading it.
 
 ## Required capabilities
 
@@ -15,6 +15,7 @@ Load the research skills when their stage begins, and read the workflow and supp
 
 - **Academic Research Suite (ARS):** Stage 2 contribution and related-work review, Stage 6 IEEE drafting, and citation checks during Stage 7. If your host exposes the router `academic-research-suite`, load it and follow its chosen workflow. If it exposes ARS workflows individually, load `deep-research` at Stage 2 and `academic-paper` at Stage 6. Follow the suite's own workflow entry, whether `WORKFLOW.md` or `SKILL.md`, instead of relying on this summary.
 - **`humanize-like-jamie`:** Stage 6 prose. Read `STYLE.md` and all three samples before writing or rewriting. Use clean Jamie unless the user asks for quirks.
+- **`jamie-research-reviewer`:** Stage 8 scientific review. Run its `full` mode on the audited draft with the experiment evidence, audit record, literature notes, and claim ledger. Follow its decision rules and revision protocol.
 
 If a required skill or one of its required files is unavailable, stop that stage and name what is missing. Do not approximate the missing skill.
 
@@ -35,6 +36,7 @@ Ask only for information that blocks the current stage: dataset location and lab
 3. **Protect the test set.** Choose splits before model selection, fit preprocessing on training data only, tune on validation data, and reserve the held-out test set for final evaluation. Record every exception.
 4. **No manuscript based on missing or incomplete results.** Pipeline completion, a planned result, or a notebook cell without saved output is not evidence.
 5. **Every substantive claim must pass the Stage 7 audit before final DOCX and PDF export.** ARS review and style editing do not replace this gate.
+6. **Resolve scientific review findings before final export.** After the Stage 7 audit passes, run `jamie-research-reviewer` in `full` mode. Fix every `CRITICAL` and `MAJOR` finding or record the user's explicit decision to proceed despite it in `research-state.md`. Any manuscript change reopens the affected claim audit; changed conclusions require re-review.
 
 ## Stage 0 — Intake
 
@@ -120,14 +122,16 @@ For unsupported, contradicted, or unverifiable claims, propose a qualified wordi
 
 The gate passes only when every substantive claim is `SUPPORTED` in the current wording. Resolve all `NEEDS QUALIFICATION`, `UNSUPPORTED`, `CONTRADICTED`, and `UNVERIFIABLE` entries before final export. If they cannot be resolved, deliver only a clearly marked draft and the audit report.
 
-## Stage 8 — Final export and check
+## Stage 8 — Scientific review, final export, and check
 
-Only after Stage 7 passes, format the audited text into IEEE `manuscript.docx` and `manuscript.pdf` under `manuscript/`, with the audited source and bibliography retained. Formatting must not change content.
+After Stage 7 passes, load `jamie-research-reviewer` and run its `full` mode on `manuscript/draft.*` with the experiment evidence, audit record, literature notes, and claim ledger. Place review artifacts under `<run-dir>/review/<manuscript-slug>/`. Read its `editorial-decision.md` and `revision-matrix.csv`. Resolve all `CRITICAL` and `MAJOR` findings before export; record any user-approved exception in `research-state.md`. If the review changes claims or wording, re-run the affected Stage 7 audit and the reviewer's re-review before exporting. If the reviewer skill is unavailable, stop this stage and name what is missing.
+
+Only after Stage 7 passes and the scientific review has no unresolved critical or major findings, format the audited text into IEEE `manuscript.docx` and `manuscript.pdf` under `manuscript/`, with the audited source and bibliography retained. Formatting must not change content.
 
 Verify that the PDF compiles cleanly, figures and tables appear correctly, references resolve, and the DOCX and PDF carry the same audited numbers, claims, and citations. Extract their text and compare key values and claim-bearing sentences with the audited source. If export introduces or exposes a content mismatch, fix the source and re-audit before exporting again.
 
-Update `research-state.md` with final paths, audit status, environment, and any acknowledged limitations. Report what was verified, what was not checked, and any limitation that remains. Completion of this workflow is not a guarantee of publication or submission readiness.
+Update `research-state.md` with final paths, audit status, scientific review decision, environment, and any acknowledged limitations. Report what was verified, what was not checked, and any limitation that remains. Completion of this workflow is not a guarantee of publication or submission readiness.
 
 ## Resume and scope changes
 
-Resume from `research-state.md` rather than restarting completed stages. Reopen only gates affected by a change. A new dataset, target, split rule, methodology, or claim invalidates the artifacts and approvals that depend on it; re-confirm before continuing.
+Resume from `research-state.md` rather than restarting completed stages. Reopen only gates affected by a change. A new dataset, target, split rule, methodology, or claim invalidates the artifacts and approvals that depend on it; re-confirm before continuing. A manuscript change after Stage 8 review invalidates the affected review findings and claim-audit rows; re-run both before exporting.

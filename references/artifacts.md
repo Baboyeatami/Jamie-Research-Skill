@@ -34,6 +34,11 @@ research/<project-slug>/
     evidence-audit.md
     manuscript.docx
     manuscript.pdf
+  review/
+    <manuscript-slug>/      # jamie-research-reviewer artifacts
+      review-state.md
+      editorial-decision.md
+      revision-matrix.csv
 ```
 
 The schema is intentionally flexible for the data modality. Keep original raw data where it is and record its path; never move or edit it as part of an audit.
